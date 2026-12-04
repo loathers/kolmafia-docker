@@ -11,16 +11,18 @@ if [[ -z "$MAFIA_RELEASE" ]]; then
 fi
 wget -N "$MAFIA_RELEASE"
 
-latest=$(find ./KoLmafia-*.jar | head -1)
-oldest=$(find ./KoLmafia-*.jar | awk 'NR>5')
+jars=$(find ./KoLmafia-*.jar | sort -t- -k2,2nr)
+latest=$(printf '%s\n' "$jars" | head -1)
+oldest=$(printf '%s\n' "$jars" | awk 'NR>5')
 
 if [ -n "$oldest" ]; then
     echo Removing old KoLmafia jar files...
-    rm "${oldest}"
+    while IFS= read -r jar; do
+        rm "$jar"
+    done <<< "$oldest"
 fi
 
 echo Linking kolmafia.jar from "${latest}"...
-if [ -f "kolmafia.jar" ]; then rm kolmafia.jar; fi
-ln -s "${latest}" kolmafia.jar
+ln -sf "${latest}" kolmafia.jar
 
 popd || exit
