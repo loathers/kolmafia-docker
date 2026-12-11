@@ -1,4 +1,4 @@
-FROM ghcr.io/linuxserver/baseimage-selkies:alpine325
+FROM ghcr.io/linuxserver/baseimage-selkies:alpine324
 LABEL org.opencontainers.image.authors="rinn"
 
 # install packages
